@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jorge</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --purple: #7c3aed;
+      --purple-light: #8b5cf6;
+      --purple-soft: #ede9fe;
+      --purple-glow: #6d28d9;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+      --border: rgba(124, 58, 237, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(245, 243, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--purple);
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--purple);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: radial-gradient(ellipse at 50% 40%, rgba(139, 92, 246, 0.12) 0%, transparent 65%);
+      perspective: 900px;
+    }
+
+    /* 3D POP-UP ANIMATION */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem 4rem;
+      max-width: 620px;
+      width: 100%;
+      box-shadow:
+        0 4px 6px rgba(124, 58, 237, 0.06),
+        0 20px 60px rgba(124, 58, 237, 0.15),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+
+      animation: popup3d 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      transform-origin: center bottom;
+    }
+
+    @keyframes popup3d {
+      0% {
+        opacity: 0;
+        transform: rotateX(40deg) translateY(80px) scale(0.85);
+        box-shadow:
+          0 60px 120px rgba(124, 58, 237, 0.35),
+          0 0 0 1px rgba(255,255,255,0.8) inset;
+      }
+      60% {
+        transform: rotateX(-6deg) translateY(-10px) scale(1.02);
+      }
+      80% {
+        transform: rotateX(3deg) translateY(4px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateX(0deg) translateY(0) scale(1);
+        box-shadow:
+          0 4px 6px rgba(124, 58, 237, 0.06),
+          0 20px 60px rgba(124, 58, 237, 0.15),
+          0 0 0 1px rgba(255,255,255,0.8) inset;
+      }
+    }
+
+    .hero-card .tag {
+      display: inline-block;
+      background: var(--purple-soft);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--purple-light);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+
+    .hero-card h1 span {
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-card p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-card .btn {
+      background: var(--purple);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    }
+
+    .hero-card .btn:hover {
+      background: var(--purple-glow);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    /* ABOUT */
+    #about .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      gap: 1rem;
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.07);
+    }
+
+    #about p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill {
+      background: var(--purple-soft);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: var(--purple);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+    #contact {
+      text-align: center;
+    }
+
+    #contact p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    #contact .contact-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      color: var(--purple);
+      font-size: 1.1rem;
+      text-decoration: none;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.08);
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    #contact .contact-card:hover {
+      border-color: var(--purple-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.18);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="logo">Jorge</span>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-card">
+      <div class="tag">Welcome to my corner of the web</div>
+      <h1>Hi, I'm <span>Jorge</span>.<br>Nice to meet you.</h1>
+      <p>I build things for the web and love turning ideas into clean, functional experiences.</p>
+      <a href="#about" class="btn">Learn more about me</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-label">About</div>
+    <h2>A little about me</h2>
+    <div class="card">
+      <p>
+        I'm a passionate developer with a love for great design and clean code.
+        I enjoy working on projects that challenge me to think creatively and grow as an engineer.
+      </p>
+      <p>
+        When I'm not coding, you'll find me exploring new technologies, reading, or enjoying a good cup of coffee.
+      </p>
+      <div>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Python</span>
+          <span class="skill">Git</span>
+          <span class="skill">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2>Get in touch</h2>
+    <p>Have a project in mind or just want to say hello? My inbox is always open.</p>
+    <a href="mailto:jorge@example.com" class="contact-card">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 7l10 7 10-7"/>
+      </svg>
+      jorge@example.com
+    </a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Jorge. Built with care.</p>
+  </footer>
+
+</body>
+</html>
