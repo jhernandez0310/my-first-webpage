@@ -266,6 +266,53 @@
       box-shadow: 0 8px 30px rgba(124, 58, 237, 0.18);
     }
 
+    /* SKILLS SECTION */
+    #skills .skills-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    #skills .skill-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.07);
+    }
+
+    #skills .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+    }
+
+    #skills .skill-name {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    #skills .skill-pct {
+      font-size: 0.85rem;
+      color: var(--purple-light);
+      font-weight: 600;
+    }
+
+    #skills .bar-track {
+      background: var(--purple-soft);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    #skills .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-light));
+      width: 0;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
     /* FOOTER */
     footer {
       text-align: center;
@@ -283,6 +330,7 @@
     <ul>
       <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -320,6 +368,48 @@
     </div>
   </section>
 
+  <section id="skills">
+    <div class="section-label">Skills</div>
+    <h2>What I work with</h2>
+    <div class="skills-list">
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">HTML &amp; CSS</span>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">JavaScript</span>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">Python</span>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">Git &amp; Version Control</span>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header">
+          <span class="skill-name">Problem Solving</span>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="section-label">Contact</div>
     <h2>Get in touch</h2>
@@ -337,5 +427,17 @@
     <p>&copy; 2026 Jorge. Built with care.</p>
   </footer>
 
+  <script>
+    const bars = document.querySelectorAll('.bar-fill');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.dataset.width + '%';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(bar => observer.observe(bar));
+  </script>
 </body>
 </html>
