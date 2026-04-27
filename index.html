@@ -313,6 +313,61 @@
       transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    /* TESTIMONIALS */
+    #testimonials .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    #testimonials .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #testimonials .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
+    }
+
+    #testimonials .stars {
+      color: var(--purple);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+
+    #testimonials .quote {
+      color: var(--muted);
+      font-size: 0.97rem;
+      font-style: italic;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    #testimonials .reviewer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    #testimonials .reviewer-name {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    #testimonials .reviewer-title {
+      font-size: 0.82rem;
+      color: var(--purple-light);
+      margin-top: 0.2rem;
+    }
+
     /* FOOTER */
     footer {
       text-align: center;
@@ -331,6 +386,7 @@
       <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -407,6 +463,41 @@
         </div>
         <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-label">Testimonials</div>
+    <h2>What clients say</h2>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Jorge delivered a clean, fast website that exceeded every expectation. His attention to detail is unmatched — I'd hire him again without hesitation."</p>
+        <div class="reviewer">
+          <div class="reviewer-name">Sarah Mitchell</div>
+          <div class="reviewer-title">Marketing Director, BrightPath Agency</div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="quote">"Working with Jorge was a pleasure from start to finish. He understood our vision immediately and built exactly what we needed on time and on budget."</p>
+        <div class="reviewer">
+          <div class="reviewer-name">Daniel Reyes</div>
+          <div class="reviewer-title">Founder & CEO, Launchpad Studios</div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p class="quote">"Incredibly responsive and easy to communicate with. Jorge turned a rough idea into a polished product. Our conversion rate jumped 30% after the redesign."</p>
+        <div class="reviewer">
+          <div class="reviewer-name">Priya Nair</div>
+          <div class="reviewer-title">Head of Product, Verda Health</div>
+        </div>
+      </div>
+
     </div>
   </section>
 
